@@ -14,10 +14,13 @@ jobs:
           distribution: temurin
           java-version: "17"
       - uses: android-actions/setup-android@v3
-      - name: Setup Gradle Wrapper & Build APK
+        with:
+          api-level: "34"
+          build-tools: "34.0.0"
+      - name: Build Debug APK
         run: |
-          gradle wrapper --gradle-version 8.7
-          ./gradlew assembleDebug
+          chmod +x ./gradlew || true
+          if [ -f ./gradlew ]; then ./gradlew assembleDebug; else gradle assembleDebug; fi
       - uses: actions/upload-artifact@v4
         with:
           name: REDX-Debug-APK
