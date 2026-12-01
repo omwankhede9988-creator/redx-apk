@@ -1,99 +1,146 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#0B0E14"
-    android:padding="18dp">
+    android:background="#090D16"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <TextView
+        android:id="@+id/tvHeader"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:text="REDX STUDIO • Active"
+        android:textColor="#FF2E4C"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/tvStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="2dp"
+        android:text="Background Engine Ready • Chat + Media + Animation"
+        android:textColor="#94A3B8"
+        android:textSize="12sp" />
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btnToolAnimation"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:backgroundTint="#1E293B"
+                android:text="Animation"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnToolEdit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#1E293B"
+                android:text="Edit Video"
+                android:textColor="#FFFFFF" />
+
+            <Button
+                android:id="@+id/btnToolVoice"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:backgroundTint="#1E293B"
+                android:text="Voice Dub"
+                android:textColor="#FFFFFF" />
+        </LinearLayout>
+    </HorizontalScrollView>
+
+    <TextView
+        android:id="@+id/tvPickedMedia"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="Attached: None"
+        android:textColor="#38BDF8"
+        android:textSize="12sp" />
+
+    <ScrollView
+        android:id="@+id/svChat"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:background="#0F172A"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvChatHistory"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="REDX: तैयार हूँ ओम। स्क्रिप्ट लिखो या बोलो, + से फोटो/वीडियो जोड़ो, मैं एनीमेशन, एडिटिंग और वॉयस का काम शुरू कर दूँगा।"
+            android:textColor="#E2E8F0"
+            android:textSize="14sp" />
+    </ScrollView>
 
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical">
+        android:layout_marginTop="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="REDX STUDIO"
-            android:textColor="#FF2E4C"
-            android:textSize="26sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:id="@+id/tvStatus"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="6dp"
-            android:text="Standalone Engine Ready (No Termux)"
-            android:textColor="#D1D5DB"
-            android:textSize="13sp" />
+        <Button
+            android:id="@+id/btnPlusMedia"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:backgroundTint="#1E293B"
+            android:padding="0dp"
+            android:text="+"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
         <EditText
-            android:id="@+id/etScript"
-            android:layout_width="match_parent"
-            android:layout_height="150dp"
-            android:layout_marginTop="14dp"
-            android:background="#141923"
-            android:gravity="top|start"
-            android:hint="अपनी कहानी या गेमिंग स्क्रिप्ट यहाँ लिखें (घर, गाड़ी, कुत्ते-बिल्ले, भीड़, एक्शन, सैड)..."
-            android:padding="12dp"
+            android:id="@+id/etChatInput"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="6dp"
+            android:layout_marginEnd="6dp"
+            android:layout_weight="1"
+            android:background="#111827"
+            android:hint="मैसेज या स्क्रिप्ट लिखें..."
+            android:minHeight="48dp"
+            android:padding="10dp"
             android:textColor="#FFFFFF"
-            android:textColorHint="#6B7280" />
+            android:textColorHint="#64748B"
+            android:textSize="14sp" />
 
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btnPickVideo"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:backgroundTint="#1F293D"
-                android:text="Pick Gameplay"
-                android:textColor="#FFFFFF" />
-
-            <Button
-                android:id="@+id/btnPickImage"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:backgroundTint="#1F293D"
-                android:text="Pick Char/World"
-                android:textColor="#FFFFFF" />
-        </LinearLayout>
-
-        <TextView
-            android:id="@+id/tvPickedMedia"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:text="Selected Media: None"
-            android:textColor="#A5F3FC"
+        <Button
+            android:id="@+id/btnMic"
+            android:layout_width="54dp"
+            android:layout_height="48dp"
+            android:backgroundTint="#2563EB"
+            android:padding="0dp"
+            android:text="Mic"
+            android:textColor="#FFFFFF"
             android:textSize="12sp" />
 
         <Button
-            android:id="@+id/btnAnalyze"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
+            android:id="@+id/btnSend"
+            android:layout_width="60dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="6dp"
             android:backgroundTint="#FF2E4C"
-            android:text="Build Scene Plan + Rig + World"
-            android:textColor="#FFFFFF" />
-
-        <TextView
-            android:id="@+id/tvPlanOutput"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:background="#0F131C"
-            android:minHeight="160dp"
-            android:padding="12dp"
-            android:text="सीन प्लान, कैरेक्टर रिग, भीड़/वर्ल्ड और गेमप्ले सेटिंग यहाँ दिखेगी..."
-            android:textColor="#93C5FD"
-            android:textSize="13sp" />
+            android:padding="0dp"
+            android:text="Send"
+            android:textColor="#FFFFFF"
+            android:textSize="12sp" />
     </LinearLayout>
-</ScrollView>
+</LinearLayout>
