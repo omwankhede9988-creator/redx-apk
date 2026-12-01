@@ -15,8 +15,9 @@ jobs:
           java-version: "17"
       - uses: android-actions/setup-android@v3
         with:
-          api-level: "34"
-          build-tools: "34.0.0"
+          packages: |
+            platforms;android-34
+            build-tools;34.0.0
       - name: Build Debug APK
         run: |
           chmod +x ./gradlew || true
